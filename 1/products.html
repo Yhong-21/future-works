@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>产品介绍 - Ride Beyond Boundaries</title>
+    <style>
+        /* 基础样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f5f0;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* 顶部导航 */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        
+        .wave-icon {
+            font-size: 24px;
+            color: #333;
+            text-decoration: none;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            transform: scale(1.1);
+        }
+        
+        /* 主标题区域 */
+        .hero {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+        
+        .hero p {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* 产品详情 */
+        .product-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .product-image {
+            background-color: #ff7a00;
+            padding: 40px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        
+        .product-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: linear-gradient(45deg, rgba(255,255,255,0.1) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.1) 75%, transparent 75%, transparent);
+            background-size: 20px 20px;
+            opacity: 0.3;
+            border-radius: 15px;
+        }
+        
+        .product-image img {
+            max-width: 100%;
+            height: auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .product-info h2 {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .product-info p {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .specs {
+            margin-bottom: 30px;
+        }
+        
+        .specs h3 {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .specs ul {
+            list-style-type: none;
+        }
+        
+        .specs li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .specs li span:first-child {
+            font-weight: bold;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #333;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+        
+        .btn:hover {
+            background-color: #555;
+        }
+        
+        /* 其他产品 */
+        .other-products {
+            margin-bottom: 60px;
+        }
+        
+        .other-products h2 {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        
+        .product-card {
+            background-color: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        }
+        
+        .product-card-image {
+            background-color: #ff7a00;
+            padding: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        
+        .product-card-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: linear-gradient(45deg, rgba(255,255,255,0.1) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.1) 75%, transparent 75%, transparent);
+            background-size: 20px 20px;
+            opacity: 0.3;
+        }
+        
+        .product-card-image img {
+            max-width: 100%;
+            height: auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .product-card-info {
+            padding: 20px;
+        }
+        
+        .product-card-info h3 {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .product-card-info p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .product-details {
+                grid-template-columns: 1fr;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 顶部导航 -->
+        <header class="header">
+            <a href="未来境项目教学展示简化版.html" class="wave-icon">~~</a>
+            <div class="social-icons">
+                <div class="social-icon">+</div>
+                <div class="social-icon">+</div>
+                <div class="social-icon">●</div>
+            </div>
+        </header>
+        
+        <!-- 主标题区域 -->
+        <section class="hero">
+            <h1>产品介绍</h1>
+            <p>探索我们的电动自行车系列，为您的出行提供全新体验。</p>
+        </section>
+        
+        <!-- 产品详情 -->
+        <section class="product-details">
+            <div class="product-image">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=orange%20electric%20mountain%20bike%20on%20orange%20background&image_size=square" alt="Mountain Bike">
+            </div>
+            <div class="product-info">
+                <h2>Mountain 电动山地车</h2>
+                <p>我们的 Mountain 系列电动山地车专为越野探险设计，配备强大的电机和耐用的车架，让您征服任何地形。无论是陡峭的山坡还是崎岖的小径，Mountain 系列都能为您提供稳定而强大的动力支持。</p>
+                <div class="specs">
+                    <h3>技术规格</h3>
+                    <ul>
+                        <li><span>电机功率</span><span>250W</span></li>
+                        <li><span>电池容量</span><span>48V 14Ah</span></li>
+                        <li><span>续航里程</span><span>60-80公里</span></li>
+                        <li><span>最高时速</span><span>25km/h</span></li>
+                        <li><span>重量</span><span>22kg</span></li>
+                        <li><span>刹车系统</span><span>液压碟刹</span></li>
+                    </ul>
+                </div>
+                <a href="#" class="btn">立即购买</a>
+            </div>
+        </section>
+        
+        <!-- 其他产品 -->
+        <section class="other-products">
+            <h2>其他产品</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-card-image">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=orange%20electric%20commuter%20bike%20on%20orange%20background&image_size=square" alt="Commuter Bike">
+                    </div>
+                    <div class="product-card-info">
+                        <h3>Commuter 城市通勤车</h3>
+                        <p>专为城市通勤设计的电动自行车，轻便灵活，适合日常骑行。</p>
+                        <a href="#" class="btn">了解详情</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-card-image">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=black%20electric%20step%20through%20bike%20on%20orange%20background&image_size=square" alt="Step Through Bike">
+                    </div>
+                    <div class="product-card-info">
+                        <h3>Step Through 舒适款</h3>
+                        <p>采用低跨设计，上下车更加方便，适合所有年龄段的骑行者。</p>
+                        <a href="#" class="btn">了解详情</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-card-image">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=blue%20electric%20folding%20bike%20on%20orange%20background&image_size=square" alt="Folding Bike">
+                    </div>
+                    <div class="product-card-info">
+                        <h3>Folding 折叠款</h3>
+                        <p>可折叠设计，方便携带和存储，适合需要公共交通换乘的用户。</p>
+                        <a href="#" class="btn">了解详情</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>
